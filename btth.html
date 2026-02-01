@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+
+    <body>
+        <script>
+            let passWord = "admin123";
+            let soLanNhap = 0;
+            let dangNhapThanhCong = false;
+            while (soLanNhap < 3) {
+                let matKhauNhapVao = prompt("Nhập mật khẩu:");
+                soLanNhap++;
+
+                if (matKhauNhapVao === passWord) {
+                    console.log("Đăng nhập thành công");
+                    dangNhapThanhCong = true;
+                    break;
+                } else {
+                    console.log("Mật khẩu không đúng. Vui lòng thử lại.");
+                }
+            }
+            if (!dangNhapThanhCong) {
+                console.log("Hệ thống bị khóa");
+            } else {
+                let choice;
+                do {
+                    choice = +prompt(`chọn chức năng :
+                    1 - nhập lô sách mới
+                    2 -  vẽ sơ đồ 
+                    3 - thoát`);
+                    switch (choice) {
+                        case 1:
+                            let sachMoi = prompt("bạn muốn nhập bao nhiêu cuốn sách ?");
+                            let tongTien = 0;
+                            for (let i = 1; i <= sachMoi; i++) {
+                                let priceSach = parseFloat(prompt("Nhập giá cuốn sách thứ " + i + ":"));
+                                if (priceSach <= 0 || isNaN(priceSach)) {
+                                    console.log("Giá sách không hợp lệ, lỗi");
+                                    continue;
+                                }
+                                tongTien += priceSach;
+                            }
+                            console.log("tổng giá trị kho đợt này là:" + tongTien);
+                            for (let i = 1; i <= 3; i++) {
+                                for (let j = 1; j <= 5; j++) {
+                                    if (i == 2 && j == 3) {
+                                        console.log("Khu vuc " + i + "-" + "Ke " + j + " (Dang sua chua)\n");
+                                        continue;
+                                    }
+                                    console.log("Khu vuc " + i + "-" + "Ke " + j + "\n");
+                                }
+                            }
+                        case "2":
+                            for (let i = 1; i <= 3; i++) {
+                                for (let j = 1; j <= 5; j++) {
+                                    if (i == 2 && j == 3) {
+                                        console.log("Khu vuc " + i + "-" + "Ke " + j + " (Dang sua chua)\n");
+                                        continue;
+                                    }
+                                    console.log("Khu vuc " + i + "-" + "Ke " + j + "\n");
+                                }
+                            }
+                        case 3:
+                            console.log("Hen gap lai !!!");
+                            break;
+                } while (choice != "3");
+                break;
+                    } while (choice != "3");
+                }
+        </script>
+    </body>
+
+</html>
